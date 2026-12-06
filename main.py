@@ -34,6 +34,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    # Verify the write round-trips byte-for-byte and the line is valid
+    # Python that compiles: a typo that slips past the pin fails here
+    # instead of shipping a broken one-liner to the judge.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == ENTRY
+    compile(ENTRY, "<entry>", "exec")
 
 
 if __name__ == "__main__":
